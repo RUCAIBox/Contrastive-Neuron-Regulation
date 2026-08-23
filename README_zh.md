@@ -1,11 +1,12 @@
 <div align="center">
-  <img src="assets/cnr-hero.svg" width="100%" alt="Contrastive Neuron Regulation：稀疏、冻结主干的推理轨迹调控方法">
+  <img src="assets/cnr-hero-v2.png" width="100%" alt="Contrastive Neuron Regulation：稀疏、冻结主干的推理轨迹调控方法">
 
   <h1>用于思维链推理的对比神经元调控</h1>
 
   <p><strong>发现与推理展开相关的神经元，进行稀疏调控，同时保持模型主干冻结。</strong></p>
 
   <p>
+    <img src="https://img.shields.io/badge/EMNLP%202026-%E4%B8%BB%E4%BC%9A%E8%AE%BA%E6%96%87-7C3AED?style=flat-square" alt="EMNLP 2026 主会论文">
     <a href="https://github.com/Blancacacher/Contrastive-Neuron-Regulation/actions/workflows/quality.yml"><img src="https://img.shields.io/github/actions/workflow/status/Blancacacher/Contrastive-Neuron-Regulation/quality.yml?branch=main&amp;style=flat-square&amp;label=quality" alt="质量检查"></a>
     <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white" alt="Python 3.10+">
     <img src="https://img.shields.io/badge/PyTorch-research-EE4C2C?style=flat-square&amp;logo=pytorch&amp;logoColor=white" alt="PyTorch">
@@ -17,6 +18,7 @@
     <a href="#方法亮点">方法亮点</a> ·
     <a href="#主要结果">主要结果</a> ·
     <a href="#cnr-流程">CNR 流程</a> ·
+    <a href="#作者">作者</a> ·
     <a href="#快速开始">快速开始</a> ·
     <a href="#论文配置复现">论文配置</a> ·
     <a href="#引用">引用</a>
@@ -27,10 +29,41 @@
 
 ---
 
-本仓库是论文 **Contrastive Neuron Regulation for Chain-of-Thought Reasoning** 的官方实现。CNR 通过构造正确性受控的“展开—简洁”推理轨迹对，识别与推理展开相关的 MLP 神经元，并在生成过程中仅抑制这些稀疏神经元。
+本仓库是 **EMNLP 2026 主会论文** *Contrastive Neuron Regulation for Chain-of-Thought Reasoning* 的官方实现。CNR 通过构造正确性受控的“展开—简洁”推理轨迹对，识别与推理展开相关的 MLP 神经元，并在生成过程中仅抑制这些稀疏神经元。
+
+> [!TIP]
+> **本文已被 EMNLP 2026 主会录用。**
 
 > [!NOTE]
 > 本仓库包含完整核心流程：轨迹对构造、激活收集、神经元评分、固定系数干预、自适应系数学习与最终评测。
+
+## 作者
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="center" width="220">
+        <a href="https://github.com/Blancacacher"><img src="assets/authors/zitao-su.jpg" width="150" alt="Zitao Su"></a><br>
+        <strong>Zitao Su</strong><br>
+        <sub>中国人民大学</sub><br>
+        <sub><a href="https://github.com/Blancacacher">个人主页</a></sub>
+      </td>
+      <td align="center" width="220">
+        <a href="https://txy77.github.io/homepage/"><img src="assets/authors/xinyu-tang.jpg" width="150" alt="Xinyu Tang"></a><br>
+        <strong>Xinyu Tang</strong><br>
+        <sub>中国人民大学</sub><br>
+        <sub><a href="https://txy77.github.io/homepage/">个人主页</a></sub>
+      </td>
+      <td align="center" width="220">
+        <a href="https://ai.ruc.edu.cn/english/FACULTYn/XinZhao/index.htm"><img src="assets/authors/xin-zhao.jpg" width="150" alt="Xin Zhao"></a><br>
+        <strong>Xin Zhao</strong><br>
+        <sub>中国人民大学</sub><br>
+        <sub><a href="https://ai.ruc.edu.cn/english/FACULTYn/XinZhao/index.htm">教师主页</a></sub>
+      </td>
+    </tr>
+  </table>
+  <sub>人物图片来自作者公开主页。</sub>
+</div>
 
 ## 方法亮点
 
@@ -54,6 +87,14 @@
 <sub>以上为宏平均结果，并不表示每个学科都获得一致提升。各学科结果、对照实验、诊断性扫描及局限性请参见论文。</sub>
 
 ## CNR 流程
+
+<div align="center">
+  <img src="assets/paper-method-overview.png" width="100%" alt="论文图 2：Contrastive Neuron Regulation 五阶段流程">
+  <br>
+  <sub><strong>论文图 2。</strong>CNR 构造正确性受控的展开/简洁轨迹对，识别展开相关神经元，并通过固定或学习得到的抑制系数进行调控。</sub>
+</div>
+
+<br>
 
 | 阶段 | 操作 | 入口文件 | 主要产物 |
 |---:|---|---|---|
@@ -244,6 +285,7 @@ bash scripts/eval_fixed_alpha.sh
 **Contrastive Neuron Regulation for Chain-of-Thought Reasoning**<br>
 Zitao Su、Xinyu Tang、Xin Zhao<br>
 中国人民大学高瓴人工智能学院
+<br>**EMNLP 2026 主会论文**
 
 ## 引用
 
@@ -254,7 +296,7 @@ Zitao Su、Xinyu Tang、Xin Zhao<br>
   title  = {Contrastive Neuron Regulation for Chain-of-Thought Reasoning},
   author = {Su, Zitao and Tang, Xinyu and Zhao, Xin},
   year   = {2026},
-  note   = {Manuscript}
+  note   = {EMNLP 2026 Main Conference}
 }
 ```
 

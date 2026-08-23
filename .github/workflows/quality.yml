@@ -28,4 +28,10 @@ jobs:
       - name: Validate documentation assets
         run: |
           test -f README_zh.md
+          test -f assets/cnr-hero-v2.png
+          test -f assets/paper-method-overview.png
+          test -f assets/authors/zitao-su.jpg
+          test -f assets/authors/xinyu-tang.jpg
+          test -f assets/authors/xin-zhao.jpg
           python -c "import xml.etree.ElementTree as ET; ET.parse('assets/cnr-hero.svg')"
+          python -c "from pathlib import Path; assert Path('assets/cnr-hero-v2.png').read_bytes().startswith(b'\x89PNG\r\n\x1a\n'); assert Path('assets/paper-method-overview.png').read_bytes().startswith(b'\x89PNG\r\n\x1a\n'); assert all(Path(path).read_bytes().startswith(b'\xff\xd8') for path in ['assets/authors/zitao-su.jpg', 'assets/authors/xinyu-tang.jpg', 'assets/authors/xin-zhao.jpg'])"

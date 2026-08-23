@@ -1,11 +1,12 @@
 <div align="center">
-  <img src="assets/cnr-hero.svg" width="100%" alt="Contrastive Neuron Regulation: sparse, backbone-frozen control of reasoning trajectories">
+  <img src="assets/cnr-hero-v2.png" width="100%" alt="Contrastive Neuron Regulation: sparse, backbone-frozen control of reasoning trajectories">
 
   <h1>Contrastive Neuron Regulation for Chain-of-Thought Reasoning</h1>
 
   <p><strong>Discover expansion-associated neurons. Regulate them sparsely. Keep the backbone frozen.</strong></p>
 
   <p>
+    <img src="https://img.shields.io/badge/EMNLP%202026-Main%20Conference-7C3AED?style=flat-square" alt="EMNLP 2026 Main Conference">
     <a href="https://github.com/Blancacacher/Contrastive-Neuron-Regulation/actions/workflows/quality.yml"><img src="https://img.shields.io/github/actions/workflow/status/Blancacacher/Contrastive-Neuron-Regulation/quality.yml?branch=main&amp;style=flat-square&amp;label=quality" alt="Quality checks"></a>
     <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white" alt="Python 3.10+">
     <img src="https://img.shields.io/badge/PyTorch-research-EE4C2C?style=flat-square&amp;logo=pytorch&amp;logoColor=white" alt="PyTorch">
@@ -18,6 +19,7 @@
     <a href="#highlights">Highlights</a> ·
     <a href="#results-at-a-glance">Results</a> ·
     <a href="#how-cnr-works">Method</a> ·
+    <a href="#authors">Authors</a> ·
     <a href="#quick-start">Quick start</a> ·
     <a href="#reproducing-the-paper-configuration">Reproduction</a> ·
     <a href="#citation">Citation</a>
@@ -28,10 +30,41 @@
 
 ---
 
-This repository is the official implementation of **Contrastive Neuron Regulation (CNR)**, a sparse neuron-level framework for controlling how chain-of-thought (CoT) trajectories unfold. CNR builds correctness-controlled expanded/concise trajectory pairs, identifies MLP neurons associated with reasoning expansion, and suppresses only those neurons during generation.
+This repository is the official implementation of **Contrastive Neuron Regulation (CNR)**, accepted to the **EMNLP 2026 Main Conference**. CNR is a sparse neuron-level framework for controlling how chain-of-thought (CoT) trajectories unfold: it builds correctness-controlled expanded/concise trajectory pairs, identifies MLP neurons associated with reasoning expansion, and suppresses only those neurons during generation.
+
+> [!TIP]
+> **Accepted to the EMNLP 2026 Main Conference.**
 
 > [!NOTE]
 > The release contains the core end-to-end pipeline: pair construction, activation collection, neuron scoring, fixed-coefficient intervention, adaptive coefficient learning, and evaluation.
+
+## Authors
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="center" width="220">
+        <a href="https://github.com/Blancacacher"><img src="assets/authors/zitao-su.jpg" width="150" alt="Zitao Su"></a><br>
+        <strong>Zitao Su</strong><br>
+        <sub>Renmin University of China</sub><br>
+        <sub><a href="https://github.com/Blancacacher">Profile</a></sub>
+      </td>
+      <td align="center" width="220">
+        <a href="https://txy77.github.io/homepage/"><img src="assets/authors/xinyu-tang.jpg" width="150" alt="Xinyu Tang"></a><br>
+        <strong>Xinyu Tang</strong><br>
+        <sub>Renmin University of China</sub><br>
+        <sub><a href="https://txy77.github.io/homepage/">Homepage</a></sub>
+      </td>
+      <td align="center" width="220">
+        <a href="https://ai.ruc.edu.cn/english/FACULTYn/XinZhao/index.htm"><img src="assets/authors/xin-zhao.jpg" width="150" alt="Xin Zhao"></a><br>
+        <strong>Xin Zhao</strong><br>
+        <sub>Renmin University of China</sub><br>
+        <sub><a href="https://ai.ruc.edu.cn/english/FACULTYn/XinZhao/index.htm">Faculty page</a></sub>
+      </td>
+    </tr>
+  </table>
+  <sub>Profile images are sourced from the authors' public profile pages.</sub>
+</div>
 
 ## Highlights
 
@@ -55,6 +88,14 @@ Macro-average accuracy across the seven MATH subjects reported in the paper:
 <sub>Results are macro averages, not uniform gains on every subject. See the paper for subject-wise results, controls, diagnostic sweeps, and limitations.</sub>
 
 ## How CNR works
+
+<div align="center">
+  <img src="assets/paper-method-overview.png" width="100%" alt="Figure 2 from the paper: the five-stage Contrastive Neuron Regulation pipeline">
+  <br>
+  <sub><strong>Figure 2.</strong> CNR constructs correctness-controlled expanded/concise pairs, identifies expansion-associated neurons, and regulates them with fixed or learned suppression coefficients.</sub>
+</div>
+
+<br>
 
 | Stage | Operation | Entry point | Main artifact |
 |---:|---|---|---|
@@ -239,7 +280,13 @@ bash scripts/eval_fixed_alpha.sh
 ```text
 Contrastive-Neuron-Regulation/
 ├── assets/
-│   └── cnr-hero.svg
+│   ├── authors/
+│   │   ├── xin-zhao.jpg
+│   │   ├── xinyu-tang.jpg
+│   │   └── zitao-su.jpg
+│   ├── cnr-hero-v2.png
+│   ├── cnr-hero.svg
+│   └── paper-method-overview.png
 ├── cnr/
 │   ├── model_utils.py
 │   ├── collect_paired_data.py
@@ -304,7 +351,8 @@ bash scripts/eval_fixed_alpha.sh
 
 **Contrastive Neuron Regulation for Chain-of-Thought Reasoning**<br>
 Zitao Su, Xinyu Tang, and Xin Zhao<br>
-Gaoling School of Artificial Intelligence, Renmin University of China
+Gaoling School of Artificial Intelligence, Renmin University of China<br>
+**EMNLP 2026 Main Conference**
 
 ## Citation
 
@@ -315,7 +363,7 @@ If you use this code, please cite the paper:
   title  = {Contrastive Neuron Regulation for Chain-of-Thought Reasoning},
   author = {Su, Zitao and Tang, Xinyu and Zhao, Xin},
   year   = {2026},
-  note   = {Manuscript}
+  note   = {EMNLP 2026 Main Conference}
 }
 ```
 

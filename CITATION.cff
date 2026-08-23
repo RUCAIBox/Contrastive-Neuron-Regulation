@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite the paper below."
+message: "If you use this software, please cite the EMNLP 2026 paper below."
 title: "Contrastive Neuron Regulation"
 type: software
 version: 1.0.0
@@ -16,8 +16,9 @@ authors:
     given-names: Xin
     affiliation: Renmin University of China
 preferred-citation:
-  type: article
+  type: conference-paper
   title: "Contrastive Neuron Regulation for Chain-of-Thought Reasoning"
+  collection-title: "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing"
   authors:
     - family-names: Su
       given-names: Zitao
