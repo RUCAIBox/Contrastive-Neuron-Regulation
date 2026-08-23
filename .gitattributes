@@ -5,5 +5,5 @@
 *.yml text eol=lf
 *.yaml text eol=lf
 *.cff text eol=lf
+LICENSE text eol=lf
 *.png binary
-*.jpg binary

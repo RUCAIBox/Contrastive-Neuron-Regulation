@@ -12,13 +12,13 @@
     <img src="https://img.shields.io/badge/PyTorch-research-EE4C2C?style=flat-square&amp;logo=pytorch&amp;logoColor=white" alt="PyTorch">
     <img src="https://img.shields.io/badge/vLLM-eager%20hooks-6C63FF?style=flat-square" alt="vLLM eager hooks">
     <a href="CITATION.cff"><img src="https://img.shields.io/badge/citation-CFF-4C8CBF?style=flat-square" alt="引用信息"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22C55E?style=flat-square" alt="MIT 许可证"></a>
   </p>
 
   <p>
     <a href="#方法亮点">方法亮点</a> ·
     <a href="#主要结果">主要结果</a> ·
     <a href="#cnr-流程">CNR 流程</a> ·
-    <a href="#作者">作者</a> ·
     <a href="#快速开始">快速开始</a> ·
     <a href="#论文配置复现">论文配置</a> ·
     <a href="#引用">引用</a>
@@ -36,34 +36,6 @@
 
 > [!NOTE]
 > 本仓库包含完整核心流程：轨迹对构造、激活收集、神经元评分、固定系数干预、自适应系数学习与最终评测。
-
-## 作者
-
-<div align="center">
-  <table>
-    <tr>
-      <td align="center" width="220">
-        <a href="https://github.com/Blancacacher"><img src="assets/authors/zitao-su.jpg" width="150" alt="Zitao Su"></a><br>
-        <strong>Zitao Su</strong><br>
-        <sub>中国人民大学</sub><br>
-        <sub><a href="https://github.com/Blancacacher">个人主页</a></sub>
-      </td>
-      <td align="center" width="220">
-        <a href="https://txy77.github.io/homepage/"><img src="assets/authors/xinyu-tang.jpg" width="150" alt="Xinyu Tang"></a><br>
-        <strong>Xinyu Tang</strong><br>
-        <sub>中国人民大学</sub><br>
-        <sub><a href="https://txy77.github.io/homepage/">个人主页</a></sub>
-      </td>
-      <td align="center" width="220">
-        <a href="https://ai.ruc.edu.cn/english/FACULTYn/XinZhao/index.htm"><img src="assets/authors/xin-zhao.jpg" width="150" alt="Xin Zhao"></a><br>
-        <strong>Xin Zhao</strong><br>
-        <sub>中国人民大学</sub><br>
-        <sub><a href="https://ai.ruc.edu.cn/english/FACULTYn/XinZhao/index.htm">教师主页</a></sub>
-      </td>
-    </tr>
-  </table>
-  <sub>人物图片来自作者公开主页。</sub>
-</div>
 
 ## 方法亮点
 
@@ -308,4 +280,4 @@ Zitao Su、Xinyu Tang、Xin Zhao<br>
 
 ## 许可证
 
-当前版本尚未指定软件许可证。在作者添加许可证之前，保留所有权利；代码公开可见并不自动授予复用、修改或再分发权限。
+本项目基于 [MIT License](LICENSE) 开源。

@@ -12,14 +12,13 @@
     <img src="https://img.shields.io/badge/PyTorch-research-EE4C2C?style=flat-square&amp;logo=pytorch&amp;logoColor=white" alt="PyTorch">
     <img src="https://img.shields.io/badge/vLLM-eager%20hooks-6C63FF?style=flat-square" alt="vLLM eager hooks">
     <a href="CITATION.cff"><img src="https://img.shields.io/badge/citation-CFF-4C8CBF?style=flat-square" alt="Citation metadata"></a>
-    <img src="https://img.shields.io/badge/license-not%20specified-lightgrey?style=flat-square" alt="License not specified">
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22C55E?style=flat-square" alt="MIT License"></a>
   </p>
 
   <p>
     <a href="#highlights">Highlights</a> ·
     <a href="#results-at-a-glance">Results</a> ·
     <a href="#how-cnr-works">Method</a> ·
-    <a href="#authors">Authors</a> ·
     <a href="#quick-start">Quick start</a> ·
     <a href="#reproducing-the-paper-configuration">Reproduction</a> ·
     <a href="#citation">Citation</a>
@@ -37,34 +36,6 @@ This repository is the official implementation of **Contrastive Neuron Regulatio
 
 > [!NOTE]
 > The release contains the core end-to-end pipeline: pair construction, activation collection, neuron scoring, fixed-coefficient intervention, adaptive coefficient learning, and evaluation.
-
-## Authors
-
-<div align="center">
-  <table>
-    <tr>
-      <td align="center" width="220">
-        <a href="https://github.com/Blancacacher"><img src="assets/authors/zitao-su.jpg" width="150" alt="Zitao Su"></a><br>
-        <strong>Zitao Su</strong><br>
-        <sub>Renmin University of China</sub><br>
-        <sub><a href="https://github.com/Blancacacher">Profile</a></sub>
-      </td>
-      <td align="center" width="220">
-        <a href="https://txy77.github.io/homepage/"><img src="assets/authors/xinyu-tang.jpg" width="150" alt="Xinyu Tang"></a><br>
-        <strong>Xinyu Tang</strong><br>
-        <sub>Renmin University of China</sub><br>
-        <sub><a href="https://txy77.github.io/homepage/">Homepage</a></sub>
-      </td>
-      <td align="center" width="220">
-        <a href="https://ai.ruc.edu.cn/english/FACULTYn/XinZhao/index.htm"><img src="assets/authors/xin-zhao.jpg" width="150" alt="Xin Zhao"></a><br>
-        <strong>Xin Zhao</strong><br>
-        <sub>Renmin University of China</sub><br>
-        <sub><a href="https://ai.ruc.edu.cn/english/FACULTYn/XinZhao/index.htm">Faculty page</a></sub>
-      </td>
-    </tr>
-  </table>
-  <sub>Profile images are sourced from the authors' public profile pages.</sub>
-</div>
 
 ## Highlights
 
@@ -280,10 +251,6 @@ bash scripts/eval_fixed_alpha.sh
 ```text
 Contrastive-Neuron-Regulation/
 ├── assets/
-│   ├── authors/
-│   │   ├── xin-zhao.jpg
-│   │   ├── xinyu-tang.jpg
-│   │   └── zitao-su.jpg
 │   ├── cnr-hero-v2.png
 │   ├── cnr-hero.svg
 │   └── paper-method-overview.png
@@ -305,6 +272,7 @@ Contrastive-Neuron-Regulation/
 ├── .github/workflows/quality.yml
 ├── CITATION.cff
 ├── CONTRIBUTING.md
+├── LICENSE
 ├── README.md
 ├── README_zh.md
 └── requirements.txt
@@ -375,4 +343,4 @@ Focused bug reports and pull requests are welcome. Please read [`CONTRIBUTING.md
 
 ## License
 
-No software license has been specified for this release. Unless and until the authors add a license, all rights are reserved; source availability does not grant permission to reuse, modify, or redistribute the code.
+This project is released under the [MIT License](LICENSE).

@@ -5,6 +5,7 @@ type: software
 version: 1.0.0
 date-released: 2026-08-23
 repository-code: "https://github.com/Blancacacher/Contrastive-Neuron-Regulation"
+license: MIT
 authors:
   - family-names: Su
     given-names: Zitao
