@@ -1,5 +1,7 @@
 # Contrastive Neuron Regulation for Chain-of-Thought Reasoning
 
+[![Quality checks](https://github.com/Blancacacher/Contrastive-Neuron-Regulation/actions/workflows/quality.yml/badge.svg)](https://github.com/Blancacacher/Contrastive-Neuron-Regulation/actions/workflows/quality.yml)
+
 Official implementation of **Contrastive Neuron Regulation (CNR)**, a sparse neuron-level framework for regulating chain-of-thought (CoT) reasoning while keeping the model backbone frozen.
 
 CNR identifies **reasoning-expansion-associated MLP neurons** from correctness-controlled trajectory-expansion pairs, and regulates these neurons during generation through suppressive scaling. The repository includes the core pipeline for pair construction, activation collection, neuron scoring, fixed-coefficient intervention, learned-coefficient training, and learned-CNR evaluation.
