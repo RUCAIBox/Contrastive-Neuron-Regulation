@@ -1,0 +1,12 @@
+torch
+transformers
+vllm
+datasets
+accelerate
+numpy
+scipy
+pandas
+tqdm
+pyyaml
+sympy
+matplotlib

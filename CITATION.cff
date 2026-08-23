@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "Contrastive Neuron Regulation"
+type: software
+version: 1.0.0
+date-released: 2026-08-23
+authors:
+  - family-names: Su
+    given-names: Zitao
+    affiliation: Renmin University of China
+  - family-names: Tang
+    given-names: Xinyu
+    affiliation: Renmin University of China
+  - family-names: Zhao
+    given-names: Xin
+    affiliation: Renmin University of China
+preferred-citation:
+  type: article
+  title: "Contrastive Neuron Regulation for Chain-of-Thought Reasoning"
+  authors:
+    - family-names: Su
+      given-names: Zitao
+    - family-names: Tang
+      given-names: Xinyu
+    - family-names: Zhao
+      given-names: Xin
+  year: 2026

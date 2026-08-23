@@ -1,0 +1,36 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+*.log
+nohup.out
+*.out
+*.err
+
+# local data and outputs
+data/
+outputs/
+results/
+activations/
+checkpoints/
+
+# large files
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.parquet
+
+# environment
+.env
+.venv/
+venv/
+wandb/
+
+# packaging and editor artifacts
+build/
+dist/
+*.egg-info/
+.DS_Store
+.idea/
+.vscode/
