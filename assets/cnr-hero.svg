@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="480" viewBox="0 0 1440 480" role="img" aria-labelledby="title desc">
+  <title id="title">Contrastive Neuron Regulation</title>
+  <desc id="desc">A visual summary of the CNR pipeline: pair correct reasoning trajectories, score expansion-associated neurons, and apply sparse suppression.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071426"/>
+      <stop offset="0.52" stop-color="#102845"/>
+      <stop offset="1" stop-color="#18254a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#52e5d8"/>
+      <stop offset="0.5" stop-color="#78a7ff"/>
+      <stop offset="1" stop-color="#b98cff"/>
+    </linearGradient>
+    <linearGradient id="warm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd166"/>
+      <stop offset="1" stop-color="#ff8f70"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#c9e4ff" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#020713" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect x="2" y="2" width="1436" height="476" rx="30" fill="url(#bg)" stroke="#7aa7d9" stroke-opacity="0.26" stroke-width="2"/>
+  <rect x="2" y="2" width="1436" height="476" rx="30" fill="url(#grid)"/>
+  <circle cx="1300" cy="52" r="180" fill="#8467ff" opacity="0.08"/>
+  <circle cx="1028" cy="452" r="220" fill="#24d7c8" opacity="0.055"/>
+
+  <g transform="translate(78 66)">
+    <rect x="0" y="0" width="340" height="30" rx="15" fill="#183d5a" stroke="#52e5d8" stroke-opacity="0.42"/>
+    <circle cx="18" cy="15" r="4" fill="#52e5d8"/>
+    <text x="32" y="20" fill="#a9c6df" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2.2">CHAIN-OF-THOUGHT · NEURON CONTROL</text>
+
+    <text x="0" y="150" fill="#f5f9ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="104" font-weight="800" letter-spacing="-5">CNR</text>
+    <rect x="2" y="169" width="470" height="7" rx="3.5" fill="url(#accent)"/>
+    <text x="0" y="224" fill="#f1f6ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="29" font-weight="700">Contrastive Neuron Regulation</text>
+    <text x="0" y="260" fill="#a9bfd5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19">Sparse, backbone-frozen control of reasoning trajectories</text>
+
+    <g transform="translate(0 302)" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="650">
+      <rect x="0" y="0" width="106" height="38" rx="19" fill="#173a4f" stroke="#52e5d8" stroke-opacity="0.55"/>
+      <circle cx="20" cy="19" r="5" fill="#52e5d8"/>
+      <text x="34" y="24" fill="#d8fbf7">Sparse</text>
+      <rect x="120" y="0" width="160" height="38" rx="19" fill="#202f57" stroke="#78a7ff" stroke-opacity="0.55"/>
+      <circle cx="140" cy="19" r="5" fill="#78a7ff"/>
+      <text x="154" y="24" fill="#e2ebff">Backbone frozen</text>
+      <rect x="294" y="0" width="172" height="38" rx="19" fill="#33284f" stroke="#b98cff" stroke-opacity="0.55"/>
+      <circle cx="314" cy="19" r="5" fill="#b98cff"/>
+      <text x="328" y="24" fill="#f0e6ff">Neuron-specific</text>
+    </g>
+  </g>
+
+  <g transform="translate(680 57)" filter="url(#soft)">
+    <rect x="0" y="0" width="676" height="366" rx="28" fill="#071525" fill-opacity="0.72" stroke="#7195bb" stroke-opacity="0.22"/>
+
+    <g transform="translate(34 30)" font-family="Inter,Segoe UI,Arial,sans-serif">
+      <text x="0" y="18" fill="#dfeeff" font-size="14" font-weight="750" letter-spacing="1.7">CORRECTNESS-CONTROLLED CONTRAST</text>
+      <text x="0" y="52" fill="#7f9bb7" font-size="14">same question · same correct answer · different expansion</text>
+
+      <g transform="translate(0 78)">
+        <text x="0" y="12" fill="#91a9bf" font-size="12" font-weight="700">EXPANDED</text>
+        <path d="M92 8 C122 8 118 28 148 28 S178 2 208 12 S244 42 278 24" fill="none" stroke="url(#warm)" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="92" cy="8" r="6" fill="#ffd166"/><circle cx="148" cy="28" r="6" fill="#ffbd6b"/><circle cx="208" cy="12" r="6" fill="#ffa476"/><circle cx="278" cy="24" r="6" fill="#ff8f70"/>
+        <text x="0" y="58" fill="#91a9bf" font-size="12" font-weight="700">CONCISE</text>
+        <path d="M92 54 C138 54 178 54 220 54" fill="none" stroke="#52e5d8" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="92" cy="54" r="6" fill="#52e5d8"/><circle cx="156" cy="54" r="6" fill="#5bd8dd"/><circle cx="220" cy="54" r="6" fill="#78a7ff"/>
+      </g>
+
+      <g transform="translate(350 70)">
+        <text x="108" y="-8" text-anchor="middle" fill="#91a9bf" font-size="12" font-weight="700" letter-spacing="1">MLP LAYERS</text>
+        <g stroke="#7292b1" stroke-opacity="0.32" stroke-width="1.6">
+          <path d="M18 24 L82 14 M18 24 L82 44 M18 64 L82 44 M18 64 L82 74 M82 14 L146 26 M82 44 L146 26 M82 44 L146 58 M82 74 L146 58 M146 26 L210 16 M146 26 L210 48 M146 58 L210 48 M146 58 L210 80"/>
+        </g>
+        <g fill="#24425f" stroke="#85a7c8" stroke-opacity="0.55" stroke-width="1.5">
+          <circle cx="18" cy="24" r="9"/><circle cx="18" cy="64" r="9"/>
+          <circle cx="82" cy="14" r="9"/><circle cx="82" cy="44" r="9"/><circle cx="82" cy="74" r="9"/>
+          <circle cx="146" cy="26" r="9"/><circle cx="146" cy="58" r="9"/>
+          <circle cx="210" cy="16" r="9"/><circle cx="210" cy="48" r="9"/><circle cx="210" cy="80" r="9"/>
+        </g>
+        <circle cx="82" cy="44" r="9" fill="#52e5d8" stroke="#b7fff8" stroke-width="2" filter="url(#glow)"/>
+        <circle cx="146" cy="26" r="9" fill="#78a7ff" stroke="#d5e3ff" stroke-width="2" filter="url(#glow)"/>
+        <circle cx="210" cy="48" r="9" fill="#b98cff" stroke="#efdcff" stroke-width="2" filter="url(#glow)"/>
+      </g>
+
+      <g transform="translate(0 214)" font-size="13" font-weight="700">
+        <path d="M110 29 H140 M260 29 H290 M410 29 H440" stroke="#6886a3" stroke-width="2" stroke-linecap="round"/>
+        <path d="M134 24 L141 29 L134 34 M284 24 L291 29 L284 34 M434 24 L441 29 L434 34" fill="none" stroke="#6886a3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <g>
+          <rect x="0" y="0" width="110" height="58" rx="15" fill="#133546" stroke="#52e5d8" stroke-opacity="0.45"/>
+          <text x="55" y="25" text-anchor="middle" fill="#d7faf7">PAIR</text><text x="55" y="43" text-anchor="middle" fill="#789bad" font-size="11">trajectories</text>
+          <rect x="150" y="0" width="110" height="58" rx="15" fill="#172e52" stroke="#78a7ff" stroke-opacity="0.45"/>
+          <text x="205" y="25" text-anchor="middle" fill="#e2ebff">SCORE</text><text x="205" y="43" text-anchor="middle" fill="#8299ba" font-size="11">neurons</text>
+          <rect x="300" y="0" width="110" height="58" rx="15" fill="#292447" stroke="#b98cff" stroke-opacity="0.45"/>
+          <text x="355" y="25" text-anchor="middle" fill="#eee4ff">REGULATE</text><text x="355" y="43" text-anchor="middle" fill="#9c87b8" font-size="11">sparsely</text>
+          <rect x="450" y="0" width="146" height="58" rx="15" fill="#3c2a35" stroke="#ffac72" stroke-opacity="0.45"/>
+          <text x="523" y="25" text-anchor="middle" fill="#fff0df">EVALUATE</text><text x="523" y="43" text-anchor="middle" fill="#b39489" font-size="11">reasoning</text>
+        </g>
+      </g>
+
+      <g transform="translate(0 300)">
+        <rect x="0" y="0" width="596" height="34" rx="17" fill="#0b1b2d" stroke="#6f8caa" stroke-opacity="0.22"/>
+        <text x="18" y="22" fill="#80a0be" font-size="12" font-weight="650">SELECTED NEURONS</text>
+        <text x="184" y="22" fill="#52e5d8" font-size="12" font-weight="800">&lt; 1%</text>
+        <line x1="239" y1="8" x2="239" y2="26" stroke="#627f9a" stroke-opacity="0.35"/>
+        <text x="261" y="22" fill="#80a0be" font-size="12" font-weight="650">BACKBONE UPDATES</text>
+        <text x="424" y="22" fill="#78a7ff" font-size="12" font-weight="800">NONE</text>
+      </g>
+    </g>
+  </g>
+</svg>

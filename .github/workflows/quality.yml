@@ -24,3 +24,8 @@ jobs:
 
       - name: Validate shell syntax
         run: bash -n scripts/*.sh
+
+      - name: Validate documentation assets
+        run: |
+          test -f README_zh.md
+          python -c "import xml.etree.ElementTree as ET; ET.parse('assets/cnr-hero.svg')"

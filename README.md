@@ -1,104 +1,126 @@
-# Contrastive Neuron Regulation for Chain-of-Thought Reasoning
+<div align="center">
+  <img src="assets/cnr-hero.svg" width="100%" alt="Contrastive Neuron Regulation: sparse, backbone-frozen control of reasoning trajectories">
 
-[![Quality checks](https://github.com/Blancacacher/Contrastive-Neuron-Regulation/actions/workflows/quality.yml/badge.svg)](https://github.com/Blancacacher/Contrastive-Neuron-Regulation/actions/workflows/quality.yml)
+  <h1>Contrastive Neuron Regulation for Chain-of-Thought Reasoning</h1>
 
-Official implementation of **Contrastive Neuron Regulation (CNR)**, a sparse neuron-level framework for regulating chain-of-thought (CoT) reasoning while keeping the model backbone frozen.
+  <p><strong>Discover expansion-associated neurons. Regulate them sparsely. Keep the backbone frozen.</strong></p>
 
-CNR identifies **reasoning-expansion-associated MLP neurons** from correctness-controlled trajectory-expansion pairs, and regulates these neurons during generation through suppressive scaling. The repository includes the core pipeline for pair construction, activation collection, neuron scoring, fixed-coefficient intervention, learned-coefficient training, and learned-CNR evaluation.
+  <p>
+    <a href="https://github.com/Blancacacher/Contrastive-Neuron-Regulation/actions/workflows/quality.yml"><img src="https://img.shields.io/github/actions/workflow/status/Blancacacher/Contrastive-Neuron-Regulation/quality.yml?branch=main&amp;style=flat-square&amp;label=quality" alt="Quality checks"></a>
+    <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white" alt="Python 3.10+">
+    <img src="https://img.shields.io/badge/PyTorch-research-EE4C2C?style=flat-square&amp;logo=pytorch&amp;logoColor=white" alt="PyTorch">
+    <img src="https://img.shields.io/badge/vLLM-eager%20hooks-6C63FF?style=flat-square" alt="vLLM eager hooks">
+    <a href="CITATION.cff"><img src="https://img.shields.io/badge/citation-CFF-4C8CBF?style=flat-square" alt="Citation metadata"></a>
+    <img src="https://img.shields.io/badge/license-not%20specified-lightgrey?style=flat-square" alt="License not specified">
+  </p>
 
-## Paper
+  <p>
+    <a href="#highlights">Highlights</a> ·
+    <a href="#results-at-a-glance">Results</a> ·
+    <a href="#how-cnr-works">Method</a> ·
+    <a href="#quick-start">Quick start</a> ·
+    <a href="#reproducing-the-paper-configuration">Reproduction</a> ·
+    <a href="#citation">Citation</a>
+  </p>
 
-**Contrastive Neuron Regulation for Chain-of-Thought Reasoning**  
-Zitao Su, Xinyu Tang, and Xin Zhao  
-Gaoling School of Artificial Intelligence, Renmin University of China
+  <p><strong>English</strong> | <a href="README_zh.md">简体中文</a></p>
+</div>
 
-Across seven MATH subjects, adaptive CNR improves macro-average accuracy from **65.6 to 68.2** on DeepSeek-R1-Distill-Qwen-1.5B and from **58.8 to 62.0** on Qwen2.5-7B, while intervening on less than 1% of MLP neurons. See the paper for the complete experimental setup, baselines, and limitations.
+---
 
-## Overview
+This repository is the official implementation of **Contrastive Neuron Regulation (CNR)**, a sparse neuron-level framework for controlling how chain-of-thought (CoT) trajectories unfold. CNR builds correctness-controlled expanded/concise trajectory pairs, identifies MLP neurons associated with reasoning expansion, and suppresses only those neurons during generation.
 
-CNR follows the pipeline below:
+> [!NOTE]
+> The release contains the core end-to-end pipeline: pair construction, activation collection, neuron scoring, fixed-coefficient intervention, adaptive coefficient learning, and evaluation.
 
-1. **Construct correctness-controlled trajectory-expansion pairs**  
-   For each problem, sample multiple CoT trajectories, keep correct solutions, and construct same-question trajectory-expansion pairs.
+## Highlights
 
-2. **Collect MLP activations**  
-   Run the model on retained pairs and save reasoning-span MLP activations.
+| | What CNR provides |
+|---|---|
+| **Controlled discovery** | Compares expanded and concise *correct* trajectories for the same problem, reducing correctness and difficulty confounds. |
+| **Sparse intervention** | Regulates fewer than 1% of MLP neurons in the reported experiments. |
+| **Frozen backbone** | Never updates the language-model backbone; adaptive CNR learns only neuron-level suppression coefficients. |
+| **Two operating modes** | Supports diagnostic fixed-`alpha` sweeps and learned neuron-specific coefficients. |
+| **Reproducible pipeline** | Includes configurable launchers for all six stages, structured outputs, citation metadata, and automated static checks. |
 
-3. **Score and select neurons**  
-   Compute contrastive activation scores and select reasoning-expansion-associated neurons.
+## Results at a glance
 
-4. **Evaluate fixed-alpha CNR**  
-   Apply fixed suppressive scaling to selected neurons during generation.
+Macro-average accuracy across the seven MATH subjects reported in the paper:
 
-5. **Train learned coefficients**  
-   Learn neuron-level suppressive coefficients with the backbone model frozen.
+| Model | BASE | CNR | Gain | Selected MLP neurons |
+|---|---:|---:|---:|---:|
+| DeepSeek-R1-Distill-Qwen-1.5B | 65.6 | **68.2** | **+2.6** | 0.56% |
+| Qwen2.5-7B | 58.8 | **62.0** | **+3.2** | 0.42% |
 
-6. **Evaluate learned-coefficient CNR**  
-   Apply learned neuron-level coefficients to test-set generation.
+<sub>Results are macro averages, not uniform gains on every subject. See the paper for subject-wise results, controls, diagnostic sweeps, and limitations.</sub>
 
-## Repository Structure
+## How CNR works
 
-```text
-CNR/
-├── .github/
-│   └── workflows/
-│       └── quality.yml
-├── cnr/
-│   ├── __init__.py
-│   ├── model_utils.py
-│   ├── collect_paired_data.py
-│   ├── collect_activations.py
-│   ├── analyze_neurons.py
-│   ├── intervene_and_eval_vllm.py
-│   ├── train_neuron_factors.py
-│   └── eval_learned_cnr.py
-├── scripts/
-│   ├── collect_pairs.sh
-│   ├── collect_activations.sh
-│   ├── analyze_neurons.sh
-│   ├── eval_fixed_alpha.sh
-│   ├── train_learned_coefficients.sh
-│   └── eval_learned_cnr.sh
-├── CITATION.cff
-├── CONTRIBUTING.md
-├── requirements.txt
-├── .gitignore
-└── README.md
-```
+| Stage | Operation | Entry point | Main artifact |
+|---:|---|---|---|
+| **01** | Construct same-question expanded/concise correct pairs | `collect_paired_data.py` | `paired_data.jsonl` |
+| **02** | Collect reasoning-span MLP mean/max/std activations | `collect_activations.py` | activation arrays + metadata |
+| **03** | Rank expansion-associated neurons with CAS | `analyze_neurons.py` | `top_neurons_positive.json` |
+| **04** | Sweep fixed suppressive coefficients | `intervene_and_eval_vllm.py` | fixed-`alpha` evaluations |
+| **05** | Learn neuron-specific coefficients with a frozen backbone | `train_neuron_factors.py` | `best_alpha.json` |
+| **06** | Evaluate adaptive CNR on the test split | `eval_learned_cnr.py` | learned-CNR evaluations |
 
-## Installation
+The selected neurons are not assumed to be pure “length neurons” or complete reasoning mechanisms. They are neurons whose activations are associated with expansion under a correctness-controlled contrast; their functional role is tested through intervention.
 
-The release targets Linux, Python 3.10+, CUDA-capable GPUs, and recent Hugging Face/vLLM environments. The full experiments are GPU intensive; the paper reports using NVIDIA A800 80GB GPUs.
+## Quick start
 
-Create an isolated Python environment and install dependencies:
+### 1. Install
+
+The release targets **Linux**, **Python 3.10+**, CUDA-capable GPUs, and recent Hugging Face/vLLM environments.
 
 ```bash
+git clone https://github.com/Blancacacher/Contrastive-Neuron-Regulation.git
+cd Contrastive-Neuron-Regulation
+
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-The code is designed for local HuggingFace-format models and vLLM-based generation. Please make sure your environment has access to the model weights and the MATH dataset.
+> [!IMPORTANT]
+> Full reproduction is GPU intensive. The paper reports experiments on NVIDIA A800 80GB GPUs. Other Hugging Face-compatible causal LMs may require changes to chat templates or activation hooks.
 
-Typical dependencies include:
+### 2. Configure paths
 
-```text
-torch
-transformers
-vllm
-datasets
-numpy
-scipy
-pandas
-tqdm
-pyyaml
-sympy
+```bash
+export MODEL_KEY=qwen25_7b
+export MODEL_PATH=/path/to/Qwen2.5-7B
+export DATA_ROOT=/path/to/MATH
+export SUBJECT=algebra
+export GPU_ID=0
 ```
 
-## Data Format
+### 3. Run the six-stage pipeline
 
-The code expects MATH-style data. Each subject should be stored under a separate directory, for example:
+```bash
+bash scripts/collect_pairs.sh
+bash scripts/collect_activations.sh
+
+# The paper uses 80 neurons/layer for Qwen2.5-7B.
+TOP_K_PER_LAYER=80 bash scripts/analyze_neurons.sh
+
+bash scripts/eval_fixed_alpha.sh
+bash scripts/train_learned_coefficients.sh
+bash scripts/eval_learned_cnr.sh
+```
+
+The launchers run jobs in the background with `nohup` and print the PID and log path. Follow the corresponding log file to monitor progress.
+
+## Data and model setup
+
+The code expects local Hugging Face-format model weights and MATH-style Parquet files. Supported models in the reported experiments are:
+
+- `DeepSeek-R1-Distill-Qwen-1.5B`
+- `Qwen2.5-7B`
+
+<details>
+<summary><strong>Expected MATH directory layout</strong></summary>
 
 ```text
 /path/to/MATH/
@@ -113,7 +135,7 @@ The code expects MATH-style data. Each subject should be stored under a separate
 └── precalculus/
 ```
 
-Each example should contain at least the following fields:
+Each example must contain at least:
 
 ```json
 {
@@ -122,315 +144,186 @@ Each example should contain at least the following fields:
 }
 ```
 
-By default, the scripts use:
+The column names default to `QUESTION_COL=problem` and `ANSWER_COL=solution`.
 
-```bash
-QUESTION_COL=problem
-ANSWER_COL=solution
-```
+</details>
 
-## Model Paths
+## Reproducing the paper configuration
 
-The scripts do not contain hard-coded local paths. You should provide your own paths through environment variables.
-
-Example:
-
-```bash
-MODEL_PATH=/path/to/Qwen2.5-7B
-DATA_ROOT=/path/to/MATH
-```
-
-Supported models in our experiments include:
-
-```text
-DeepSeek-R1-Distill-Qwen-1.5B
-Qwen2.5-7B
-```
-
-Other HuggingFace-compatible causal language models may also work, but may require adjusting chat-template and activation-hook behavior.
-
-## Quick Start
-
-Run the commands below from the repository root. They launch jobs in the background with `nohup`; follow the log path printed by each script. The example runs the CNR pipeline for one subject.
-
-### 1. Collect trajectory-expansion pairs
-
-```bash
-MODEL_KEY=qwen25_7b \
-MODEL_PATH=/path/to/Qwen2.5-7B \
-DATA_ROOT=/path/to/MATH \
-SUBJECT=algebra \
-GPU_ID=0 \
-bash scripts/collect_pairs.sh
-```
-
-This creates:
-
-```text
-outputs/qwen25_7b/paired_data_algebra_train/paired_data.jsonl
-```
-
-### 2. Collect MLP activations
-
-```bash
-MODEL_KEY=qwen25_7b \
-MODEL_PATH=/path/to/Qwen2.5-7B \
-SUBJECT=algebra \
-GPU_ID=0 \
-bash scripts/collect_activations.sh
-```
-
-This creates:
-
-```text
-outputs/qwen25_7b/activations_algebra_train/
-```
-
-### 3. Analyze neurons
-
-```bash
-MODEL_KEY=qwen25_7b \
-SUBJECT=algebra \
-GPU_ID=0 \
-bash scripts/analyze_neurons.sh
-```
-
-This creates:
-
-```text
-outputs/qwen25_7b/analyze_algebra_train/top_neurons_positive.json
-```
-
-### 4. Evaluate fixed-alpha CNR
-
-```bash
-MODEL_KEY=qwen25_7b \
-MODEL_PATH=/path/to/Qwen2.5-7B \
-DATA_ROOT=/path/to/MATH \
-SUBJECT=algebra \
-GPU_ID=0 \
-bash scripts/eval_fixed_alpha.sh
-```
-
-By default, the script evaluates:
-
-```text
-alpha = 1.0, 0.9, 0.8, ..., 0.0
-```
-
-The output is saved under:
-
-```text
-outputs/qwen25_7b/eval_algebra_test_fixed_alpha_scale/
-```
-
-### 5. Train learned neuron-level coefficients
-
-```bash
-MODEL_KEY=qwen25_7b \
-MODEL_PATH=/path/to/Qwen2.5-7B \
-DATA_ROOT=/path/to/MATH \
-SUBJECT=algebra \
-GPU_ID=0 \
-bash scripts/train_learned_coefficients.sh
-```
-
-This creates:
-
-```text
-outputs/qwen25_7b/tune_factors_algebra_perneuron/best_alpha.json
-```
-
-### 6. Evaluate learned-coefficient CNR
-
-```bash
-MODEL_KEY=qwen25_7b \
-MODEL_PATH=/path/to/Qwen2.5-7B \
-DATA_ROOT=/path/to/MATH \
-SUBJECT=algebra \
-GPU_ID=0 \
-bash scripts/eval_learned_cnr.sh
-```
-
-The output is saved under:
-
-```text
-outputs/qwen25_7b/eval_algebra_test_learned_cnr/
-```
-
-## Environment Variables
-
-All scripts can be configured through environment variables.
-
-Common variables:
-
-| Variable | Description | Default |
-|---|---|---|
-| `MODEL_KEY` | Output namespace, e.g. `qwen25_7b` or `deepseek15b` | `deepseek15b` |
-| `MODEL_PATH` | Local HuggingFace model path | `/path/to/your/model` |
-| `DATA_ROOT` | Local MATH dataset path | `/path/to/MATH` |
-| `SUBJECT` | MATH subject name | `algebra` |
-| `GPU_ID` | GPU index | `0` |
-| `OUTPUT_ROOT` | Output directory | `./outputs/${MODEL_KEY}` |
-| `USE_CHAT_TEMPLATE` | Whether to apply chat template | `1` |
-| `MAX_MODEL_LEN` | vLLM maximum model length | `8192` |
-| `MAX_NEW_TOKENS` | Maximum generation tokens | `8192` |
-
-Valid subjects:
-
-```text
-algebra
-counting_and_probability
-geometry
-intermediate_algebra
-number_theory
-prealgebra
-precalculus
-```
-
-## Paper Configuration
-
-The wrapper scripts are configurable and include practical defaults. For the main paper configuration, use the following values where applicable:
+### Neuron-selection budget
 
 | Setting | DeepSeek-R1-Distill-Qwen-1.5B | Qwen2.5-7B |
 |---|---:|---:|
-| Layers | 28 | 28 |
-| MLP neurons selected per layer | 50 | 80 |
+| Transformer layers | 28 | 28 |
+| MLP intermediate dimension | 8,960 | 18,944 |
+| Selected neurons per layer | 50 | 80 |
 | Selected-neuron ratio | 0.56% | 0.42% |
 
-Shared adaptive-CNR settings are `DEV_RATIO=0.1`, `TRAIN_BATCH_SIZE=2`, `EVAL_BATCH_SIZE=4`, `EPOCHS=3`, `LR=1e-2`, `REG_LAMBDA=1e-3`, `ALPHA_INIT=0.5`, `ALPHA_MIN=0`, `ALPHA_MAX=1`, `MAX_LENGTH=8192`, and `BF16=1`. The main-paper Contrastive Activation Score uses uniform component weights, which are the defaults in `cnr/analyze_neurons.py`.
+### Adaptive CNR
 
-For Qwen2.5-7B, override the layer-wise budget when analyzing neurons:
+| Hyperparameter | Value |
+|---|---:|
+| Development ratio | `0.1` |
+| Epochs | `3` |
+| Training / evaluation batch size | `2` / `4` |
+| Learning rate | `1e-2` |
+| Regularization weight | `1e-3` |
+| `alpha_min`, `alpha_max`, `alpha_init` | `0`, `1`, `0.5` |
+| Maximum sequence length | `8192` |
+| Precision | `bfloat16` |
+| Random seed | `42` |
+
+The main-paper Contrastive Activation Score uses uniform component weights; those are the defaults in `cnr/analyze_neurons.py`.
+
+## Configuration reference
+
+<details>
+<summary><strong>Common environment variables</strong></summary>
+
+| Variable | Description | Default |
+|---|---|---|
+| `MODEL_KEY` | Output namespace | `deepseek15b` |
+| `MODEL_PATH` | Local Hugging Face model path | `/path/to/your/model` |
+| `DATA_ROOT` | Local MATH dataset path | `/path/to/MATH` |
+| `SUBJECT` | MATH subject | `algebra` |
+| `GPU_ID` | GPU index | `0` |
+| `OUTPUT_ROOT` | Root for generated artifacts | `./outputs/${MODEL_KEY}` |
+| `USE_CHAT_TEMPLATE` | Apply the tokenizer chat template | `1` |
+| `MAX_MODEL_LEN` | vLLM maximum model length | `8192` |
+| `MAX_NEW_TOKENS` | Maximum generation tokens | `8192` |
+| `BATCH_SIZE` | Per-stage batch size | stage-dependent |
+
+Valid subjects are `algebra`, `counting_and_probability`, `geometry`, `intermediate_algebra`, `number_theory`, `prealgebra`, and `precalculus`.
+
+</details>
+
+<details>
+<summary><strong>Useful stage-specific overrides</strong></summary>
 
 ```bash
-MODEL_KEY=qwen25_7b TOP_K_PER_LAYER=80 bash scripts/analyze_neurons.sh
+# Pair construction
+N_SAMPLES=8 TEMPERATURE=0.7 TOP_P=0.95 \
+MIN_EXPANSION_RATIO=1.5 bash scripts/collect_pairs.sh
+
+# Activation collection
+DTYPE=bfloat16 MAX_SEQ_LEN=8192 BATCH_SIZE=4 \
+bash scripts/collect_activations.sh
+
+# Neuron analysis
+TOP_K_PER_LAYER=80 ACT_STAT=fused TEST_NAME=ttest \
+bash scripts/analyze_neurons.sh
+
+# Fixed-coefficient sweep
+ALPHA_VALUES=1.0,0.9,0.8,0.7,0.6,0.5,0.4,0.3,0.2,0.1,0.0 \
+bash scripts/eval_fixed_alpha.sh
 ```
 
-## Main Output Files
+</details>
 
-### Paired data
+## Output map
+
+| Artifact | Default path |
+|---|---|
+| Paired trajectories | `outputs/{MODEL_KEY}/paired_data_{SUBJECT}_train/paired_data.jsonl` |
+| MLP activations | `outputs/{MODEL_KEY}/activations_{SUBJECT}_train/activations/` |
+| Selected neurons | `outputs/{MODEL_KEY}/analyze_{SUBJECT}_train/top_neurons_positive.json` |
+| Fixed-`alpha` evaluation | `outputs/{MODEL_KEY}/eval_{SUBJECT}_test_fixed_alpha_scale/` |
+| Learned coefficients | `outputs/{MODEL_KEY}/tune_factors_{SUBJECT}_perneuron/best_alpha.json` |
+| Adaptive-CNR evaluation | `outputs/{MODEL_KEY}/eval_{SUBJECT}_test_learned_cnr/` |
+
+## Repository map
+
+<details>
+<summary><strong>Show repository structure</strong></summary>
 
 ```text
-outputs/{MODEL_KEY}/paired_data_{SUBJECT}_train/paired_data.jsonl
+Contrastive-Neuron-Regulation/
+├── assets/
+│   └── cnr-hero.svg
+├── cnr/
+│   ├── model_utils.py
+│   ├── collect_paired_data.py
+│   ├── collect_activations.py
+│   ├── analyze_neurons.py
+│   ├── intervene_and_eval_vllm.py
+│   ├── train_neuron_factors.py
+│   └── eval_learned_cnr.py
+├── scripts/
+│   ├── collect_pairs.sh
+│   ├── collect_activations.sh
+│   ├── analyze_neurons.sh
+│   ├── eval_fixed_alpha.sh
+│   ├── train_learned_coefficients.sh
+│   └── eval_learned_cnr.sh
+├── .github/workflows/quality.yml
+├── CITATION.cff
+├── CONTRIBUTING.md
+├── README.md
+├── README_zh.md
+└── requirements.txt
 ```
 
-Each line stores a retained correctness-controlled trajectory-expansion pair.
-
-### Activations
-
-```text
-outputs/{MODEL_KEY}/activations_{SUBJECT}_train/
-```
-
-Stores MLP activations used for neuron scoring.
-
-### Selected neurons
-
-```text
-outputs/{MODEL_KEY}/analyze_{SUBJECT}_train/top_neurons_positive.json
-```
-
-Stores selected reasoning-expansion-associated neurons.
-
-### Fixed-alpha evaluation
-
-```text
-outputs/{MODEL_KEY}/eval_{SUBJECT}_test_fixed_alpha_scale/
-```
-
-Stores fixed-coefficient intervention results.
-
-### Learned coefficients
-
-```text
-outputs/{MODEL_KEY}/tune_factors_{SUBJECT}_perneuron/best_alpha.json
-```
-
-Stores learned neuron-level suppressive coefficients.
-
-### Learned-CNR evaluation
-
-```text
-outputs/{MODEL_KEY}/eval_{SUBJECT}_test_learned_cnr/
-```
-
-Stores learned-coefficient CNR test results.
-
-## Notes on CNR
-
-CNR uses correctness-controlled trajectory-expansion pairs for neuron identification. In the released implementation, each pair is instantiated from correct trajectories of the same problem by selecting a more elaborated trajectory and a correctness-matched reference trajectory.
-
-The selected neurons are not assumed to be pure length neurons or complete reasoning mechanisms. They are neurons whose activations are associated with reasoning expansion under the controlled contrast. Their functional role is tested through suppressive intervention during generation.
+</details>
 
 ## Troubleshooting
 
-### Model path not set
+<details>
+<summary><strong>MODEL_PATH or DATA_ROOT is not set</strong></summary>
 
-If you see:
-
-```text
-[ERROR] Please set MODEL_PATH.
-```
-
-Run the script with:
+Pass the paths before the launcher:
 
 ```bash
-MODEL_PATH=/path/to/model bash scripts/xxx.sh
+MODEL_PATH=/path/to/model DATA_ROOT=/path/to/MATH \
+bash scripts/collect_pairs.sh
 ```
 
-### Dataset path not set
+</details>
 
-If you see:
-
-```text
-[ERROR] Please set DATA_ROOT.
-```
-
-Run the script with:
+<details>
+<summary><strong>The model does not use a chat template</strong></summary>
 
 ```bash
-DATA_ROOT=/path/to/MATH bash scripts/xxx.sh
+USE_CHAT_TEMPLATE=0 bash scripts/collect_pairs.sh
 ```
 
-### Chat template mismatch
+</details>
 
-If the model does not require a chat template, run with:
+<details>
+<summary><strong>CUDA out of memory</strong></summary>
+
+Reduce `BATCH_SIZE`, `MAX_MODEL_LEN`, `MAX_NEW_TOKENS`, or `GPU_MEMORY_UTILIZATION`:
 
 ```bash
-USE_CHAT_TEMPLATE=0 bash scripts/xxx.sh
+BATCH_SIZE=32 MAX_NEW_TOKENS=4096 \
+bash scripts/eval_fixed_alpha.sh
 ```
 
-### Out-of-memory errors
+</details>
 
-Try reducing:
+## Paper
 
-```bash
-BATCH_SIZE
-MAX_MODEL_LEN
-MAX_NEW_TOKENS
-GPU_MEMORY_UTILIZATION
-```
-
-For example:
-
-```bash
-BATCH_SIZE=32 MAX_NEW_TOKENS=4096 bash scripts/eval_fixed_alpha.sh
-```
+**Contrastive Neuron Regulation for Chain-of-Thought Reasoning**<br>
+Zitao Su, Xinyu Tang, and Xin Zhao<br>
+Gaoling School of Artificial Intelligence, Renmin University of China
 
 ## Citation
 
-If you use this code, please cite our paper:
+If you use this code, please cite the paper:
 
 ```bibtex
 @misc{su2026contrastive,
-  title        = {Contrastive Neuron Regulation for Chain-of-Thought Reasoning},
-  author       = {Su, Zitao and Tang, Xinyu and Zhao, Xin},
-  year         = {2026},
-  note         = {Manuscript}
+  title  = {Contrastive Neuron Regulation for Chain-of-Thought Reasoning},
+  author = {Su, Zitao and Tang, Xinyu and Zhao, Xin},
+  year   = {2026},
+  note   = {Manuscript}
 }
 ```
 
-GitHub's **Cite this repository** menu can also export the metadata in `CITATION.cff`.
+GitHub's **Cite this repository** menu can also export the metadata in [`CITATION.cff`](CITATION.cff).
+
+## Contributing
+
+Focused bug reports and pull requests are welcome. Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) and avoid committing datasets, model weights, checkpoints, activations, or credentials.
 
 ## License
 
