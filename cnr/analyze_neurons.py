@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Step 3 — analyze_neurons_v2.py
+Step 3 — analyze_neurons.py
 ──────────────────────────────
 Identify candidate neurons that are more likely to be useful for intervention on
 reasoning length, using paired long-CoT vs short-CoT activation data.
@@ -29,7 +29,7 @@ Output:
     analysis_figures/   (optional)
 
 Recommended usage:
-    python analyze_neurons_v2.py \
+    python cnr/analyze_neurons.py \
       --act_dir /path/to/activations \
       --paired_data /path/to/paired_data.jsonl \
       --out_dir /path/to/out \
@@ -658,13 +658,14 @@ def parse_args():
     ap.add_argument("--min_consistency", type=float, default=0.65)
     ap.add_argument("--p_threshold", type=float, default=0.05)
 
-    # Score weights
-    # The main-paper configuration uses uniform CAS component weights.
-    ap.add_argument("--w_mean_delta", type=float, default=1.0)
-    ap.add_argument("--w_paired_d", type=float, default=1.0)
-    ap.add_argument("--w_consistency", type=float, default=1.0)
-    ap.add_argument("--w_pvalue", type=float, default=1.0)
-    ap.add_argument("--w_length_corr", type=float, default=1.0)
+    # Eq. (4) is implemented as a sum with signed coefficients.
+    # The p-value feature itself is z(-log10(p)).
+    cas = ap.add_argument_group("Signed CAS coefficients (Eq. 4)")
+    cas.add_argument("--w_mean_delta", type=float, default=0.30, help="Mean difference (default: %(default)s)")
+    cas.add_argument("--w_paired_d", type=float, default=-0.25, help="Paired effect size (default: %(default)s)")
+    cas.add_argument("--w_consistency", type=float, default=-0.25, help="Consistency (default: %(default)s)")
+    cas.add_argument("--w_pvalue", type=float, default=-0.10, help="-log10(p) (default: %(default)s)")
+    cas.add_argument("--w_length_corr", type=float, default=-0.10, help="Length correlation (default: %(default)s)")
 
     # Bootstrap
     ap.add_argument("--bootstrap_runs", type=int, default=0,
@@ -743,6 +744,9 @@ def main():
         "max": args.fuse_w_max,
         "std": args.fuse_w_std,
     }
+
+    logger.info("Signed CAS coefficients: %s", json.dumps(score_weights, sort_keys=True))
+    logger.info("Activation fusion weights: %s", json.dumps(fuse_weights, sort_keys=True))
 
     pos_layer_results = []
     neg_layer_results = []

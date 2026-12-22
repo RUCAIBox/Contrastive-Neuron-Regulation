@@ -95,6 +95,14 @@ CMD=(
   --min_select_freq "${MIN_SELECT_FREQ}"
 )
 
+# Inherit Eq. (4) defaults from Python. Forward only explicit overrides.
+for key in mean_delta paired_d consistency pvalue length_corr; do
+  var="W_${key^^}"
+  if [[ -n "${!var:-}" ]]; then
+    CMD+=("--w_${key}=${!var}")
+  fi
+done
+
 if [[ "${PLOT}" == "1" ]]; then
   CMD+=(--plot)
 fi
