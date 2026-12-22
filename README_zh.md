@@ -185,7 +185,21 @@ bash scripts/eval_learned_cnr.sh
 | 精度 | `bfloat16` |
 | 随机种子 | `42` |
 
-主论文的 Contrastive Activation Score 使用统一的各分量权重，`cnr/analyze_neurons.py` 已将其设为默认值。
+### 关于公开版 CAS 默认参数的更正
+
+整理首版公开代码时，我们误将对比激活评分（CAS）的五项系数全部设为 `+1`，并在 README 中将论文的权重误写为等权。更正后的默认值与论文公式（4）一致。附录 D.2 列出各项权重的大小，公式（4）给出加减方向。代码将五个加权分量相加，因此下表中的系数已经包含正负号。
+
+| 分量 | Python 参数 | 启动脚本环境变量 | 默认值 |
+|---|---|---|---:|
+| 平均激活差 | `--w_mean_delta` | `W_MEAN_DELTA` | +0.30 |
+| 配对效应量 | `--w_paired_d` | `W_PAIRED_D` | −0.25 |
+| 方向一致性 | `--w_consistency` | `W_CONSISTENCY` | −0.25 |
+| 统计可靠性 −log₁₀(p) | `--w_pvalue` | `W_PVALUE` | −0.10 |
+| 截断负值后的长度相关性 | `--w_length_corr` | `W_LENGTH_CORR` | −0.10 |
+
+均值、最大值和标准差三类评分的融合权重仍为 `0.5、0.3、0.2`。未指定覆盖参数时，启动脚本沿用 Python 默认值。每次运行实际使用的系数可在 `neuron_rankings_positive.json` 的 `config.score_weights` 中查看。
+
+旧默认值可能改变入选的神经元。已使用旧默认值的用户请保留原输出，使用相同的配对数据和激活文件，在独立输出目录重跑第 3 步，逐层比较 `top_neurons_positive.json`。若入选集合改变，请重新运行受影响的下游步骤，包括自适应系数训练和评测。若要复现首版代码的默认行为，可将表中五个环境变量全部设为 `1`。
 
 ## 常用配置
 

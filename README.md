@@ -185,7 +185,21 @@ The column names default to `QUESTION_COL=problem` and `ANSWER_COL=solution`.
 | Precision | `bfloat16` |
 | Random seed | `42` |
 
-The main-paper Contrastive Activation Score uses uniform component weights; those are the defaults in `cnr/analyze_neurons.py`.
+### Correction to the released CAS defaults
+
+The initial code release inadvertently set all five Contrastive Activation Score (CAS) coefficients to `+1`, and the README incorrectly described the paper's weights as uniform. The corrected defaults follow Equation (4). Appendix D.2 lists the magnitudes, and Equation (4) supplies the signs. The code adds the five weighted terms, so the coefficients below already include those signs.
+
+| Feature | Python option | Shell override | Default |
+|---|---|---|---:|
+| Mean difference | `--w_mean_delta` | `W_MEAN_DELTA` | +0.30 |
+| Paired effect size | `--w_paired_d` | `W_PAIRED_D` | −0.25 |
+| Directional consistency | `--w_consistency` | `W_CONSISTENCY` | −0.25 |
+| Statistical reliability, −log₁₀(p) | `--w_pvalue` | `W_PVALUE` | −0.10 |
+| Nonnegative length correlation | `--w_length_corr` | `W_LENGTH_CORR` | −0.10 |
+
+The separate weights for fusing the mean, maximum and standard deviation scores remain `0.5, 0.3, 0.2`. The launcher inherits the Python defaults unless overridden. Check `config.score_weights` in `neuron_rankings_positive.json` for the effective coefficients.
+
+The old defaults can change which neurons are selected. If you used them, preserve your existing outputs and rerun step 3 in a separate output directory using the same saved pairs and activations. Compare `top_neurons_positive.json` by layer. If the sets change, regenerate the affected downstream results, including adaptive coefficient training and evaluation. To reproduce the original release defaults, set all five shell overrides above to `1`.
 
 ## Configuration reference
 
